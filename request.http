@@ -1,0 +1,91 @@
+### Environment
+@baseUrl = http://localhost:3000
+
+### ========== STUDENTS ==========
+
+### Create student
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "name": "Adina",
+  "email": "adina@test.com"
+}
+
+### Get all students
+GET {{baseUrl}}/students
+
+### Get student by id
+GET {{baseUrl}}/students/1
+
+### Update student
+PUT {{baseUrl}}/students/1
+Content-Type: application/json
+
+{
+  "name": "Updated Name",
+  "email": "updated@test.com"
+}
+
+### Delete student
+DELETE {{baseUrl}}/students/1
+
+### ========== COURSES ==========
+
+### Create course
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+  "course_name": "Databases",
+  "instructor": "Dr. Smith",
+  "credit_hours": 3
+}
+
+### Get all courses
+GET {{baseUrl}}/courses
+
+### Get course by id
+GET {{baseUrl}}/courses/1
+
+### Update course
+PUT {{baseUrl}}/courses/1
+Content-Type: application/json
+
+{
+  "course_name": "Advanced DB",
+  "instructor": "Dr. John",
+  "credit_hours": 4
+}
+
+### Delete course
+DELETE {{baseUrl}}/courses/1
+
+### ========== ENROLLMENT ==========
+
+### Enroll student
+POST {{baseUrl}}/enrollments
+Content-Type: application/json
+
+{
+  "student_id": 2,
+  "course_id": 1
+}
+
+### Add grades
+PUT {{baseUrl}}/enrollments/2/grades
+Content-Type: application/json
+
+{
+  "assignment1": 92,
+  "assignment2": 80,
+  "midterm_exam": 81,
+  "final_exam": 92,
+  "final_project": 97
+}
+
+### Get course grades (retrieve enrollment grades)
+GET {{baseUrl}}/enrollments/2/grades
+
+### Get final grade
+GET {{baseUrl}}/enrollments/3/final-grade
